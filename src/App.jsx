@@ -345,7 +345,7 @@ function Pipeline() {
   ];
   return (
     <section id="how" className="wrap sec">
-      <div className="sec-head"><p className="eyebrow">How it works</p><h2>From radiograph to second opinion in six steps</h2>
+      <div className="sec-head"><p className="eyebrow">How it works</p><h2>From radiograph to <em>second opinion</em> in six steps</h2>
         <p>Hover over (or tap) any part of the diagram for a plain-language explanation, then click through the six steps below.</p></div>
       <Overview />
       <IconTabs id="steps" label="Pipeline steps" numbered items={steps.map(([ic, t, plain, tech]) =>
@@ -386,7 +386,7 @@ function Results() {
   return (
     <section id="results" className="results">
       <div className="wrap sec">
-        <div className="sec-head"><p className="eyebrow">Results</p><h2>Held-out test performance (n = 1,656)</h2>
+        <div className="sec-head"><p className="eyebrow">Results</p><h2>Held-out <em>test performance</em> (n = 1,656)</h2>
           <p>The headline numbers are below. Open a tab to see the full result, with an explanation of what it shows.</p></div>
         <div className="kpis kpilead">
           <div><b>74.9%</b><span>3-group accuracy (final model)</span></div>
@@ -420,7 +420,7 @@ function MatlabVideo() {
   const jump = x => { const el = v.current; if (!el) return; el.currentTime = x; el.play().catch(() => {}); };
   return (
     <section id="demo" className="wrap sec">
-      <div className="sec-head"><p className="eyebrow">Video demonstration</p><h2>The original MATLAB app in action</h2>
+      <div className="sec-head"><p className="eyebrow">Video demonstration</p><h2>The original MATLAB app <em>in action</em></h2>
         <p>The app on this website is a browser version of KOA_App, the clinician-facing prototype built in MATLAB App Designer. This screen recording walks through one held-out test knee from start to finish, including features that exist only in the MATLAB version: the optional local vision-language and language models and the PDF case reports. Click a chapter to jump to it.</p></div>
       <div className="vidgrid">
         <div className="vidbox">
@@ -463,7 +463,7 @@ function Verification({ load }) {
   const diffs = rows.filter(r => ok(r)).map(r => Math.abs(100 * live[r[0]].P3[GROUP_SHORT.indexOf(r[2])] - r[3]));
   return (
     <section className="wrap sec">
-      <div className="sec-head"><p className="eyebrow">Verification</p><h2>The browser gives the same answers as the MATLAB app</h2>
+      <div className="sec-head"><p className="eyebrow">Verification</p><h2>The browser gives <em>the same answers</em> as the MATLAB app</h2>
         <p>The models were built in MATLAB, but this website runs them in your browser. Verification checks that the browser version gives the same answers. You do not need MATLAB: its results were computed once, when the project was built, and are saved on this page for comparison. Click through the five steps to see how it was done.</p></div>
       <IconTabs id="verify" label="How the browser version was verified" numbered items={[
         ['target', 'MATLAB reference', <><p>The final models were developed and run in MATLAB on the developer's computer. For five held-out test knees, one per KL grade, MATLAB's exact outputs (probabilities, grades and Grad-CAM maps) were saved. These saved numbers are the MATLAB column in the table below.</p><p className="tech"><b>Technical detail:</b> reference outputs of KOA_Predict exported with KOA_ExportWeb.m.</p></>],
@@ -626,7 +626,7 @@ function About() {
   ];
   return (
     <section id="about" className="wrap sec about">
-      <div className="sec-head"><p className="eyebrow">About the project</p><h2>Why this project exists, and how it was built</h2>
+      <div className="sec-head"><p className="eyebrow">About the project</p><h2>Why this project exists, and <em>how it was built</em></h2>
         <p>This website presents KOA Second Opinion, a browser-based research prototype developed by Hovig Melkonyants. It builds on technical work undertaken within a Group 16 biomedical engineering coursework project; the development roles and project origins are described at the bottom of the page. Choose a topic below to read more.</p></div>
       <IconTabs id="about" label="About the project" items={topics} />
       <Disclaimer />
@@ -663,7 +663,7 @@ function KLScale({ load }) {
   const [sel, setSel] = useState(-1);
   return (
     <section className="wrap sec">
-      <div className="sec-head"><p className="eyebrow">The Kellgren–Lawrence scale</p><h2>Five grades, three clinical groups</h2>
+      <div className="sec-head"><p className="eyebrow">The Kellgren–Lawrence scale</p><h2>Five grades, <em>three clinical groups</em></h2>
         <p>The main output groups the five KL grades the way treatment decisions do; the 5-grade model gives the finer estimate. Click a grade to see a real held-out test knee at that grade and where the model looked.</p></div>
       <div className="klgrid">{kl.map(([g, n, d, grp], i) => (
         <button key={g} className={`kl k${i} ${sel === i ? 'on' : ''}`} aria-expanded={sel === i} onClick={() => setSel(sel === i ? -1 : i)}>
@@ -720,7 +720,7 @@ function KLExample({ s, desc, load }) {
 function CtaBand({ load }) {
   return (
     <section className="wrap"><div className="ctaband">
-      <h2>Have a knee X-ray ready?</h2>
+      <h2>Have a knee X-ray <em>ready?</em></h2>
       <p>Run the real trained ensemble in your browser and see the grade, the Grad-CAM map and the review flags.</p>
       <a className="btn primary big" href="#/app">Launch the app →</a>
       <small>{load.ready ? 'Models loaded · ready' : `Preparing models · ${Math.round(load.p * 100)}%`}</small>
@@ -751,7 +751,7 @@ function Reviews() {
   }
   return (
     <section id="reviews" className="wrap sec">
-      <div className="sec-head"><p className="eyebrow">Reviews</p><h2>What people think</h2>
+      <div className="sec-head"><p className="eyebrow">Reviews</p><h2>What people <em>think</em></h2>
         <p>Tried the app? Clinicians, engineers and students: your feedback helps shape the next version.</p></div>
       <div className="grid2">
         <form className="card form" onSubmit={submit}>
@@ -798,7 +798,7 @@ function Connect() {
       <div className="grid2 connect">
         <div>
           <p className="eyebrow">Get in touch</p>
-          <h2>Connect with me</h2>
+          <h2>Connect <em>with me</em></h2>
           <p className="lede sm">I'm a biomedical engineering student at UTS working on machine learning for medical imaging, with a focus on bionics and lower-limb prosthetics. Open to research collaborations, internships and graduate roles.</p>
           <p className="lede sm">Reach me whichever way suits you: connect on LinkedIn, or write to me with the form and I'll reply by email.</p>
           {LINKEDIN && <a className="btn linkedin" href={LINKEDIN} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>}
@@ -997,7 +997,7 @@ function Gallery() {
   const tabs = CATS.slice(1).map(c => [CAT_ICON[c], `${c} (${FIGS.filter(f => f[0] === c).length})`, <FigCategory key={c} cat={c} onZoom={setOpen} />]);
   return (
     <section id="figures" className="wrap sec">
-      <div className="sec-head"><p className="eyebrow">Figures</p><h2>The full evaluation, figure by figure</h2>
+      <div className="sec-head"><p className="eyebrow">Figures</p><h2>The full evaluation, <em>figure by figure</em></h2>
         <p>{FIGS.length} evaluation figures generated by Hovig Melkonyants from the saved model predictions and experimental records. These figures also supported the earlier Group 16 coursework report. Open a category, pick a figure, and read how to read it and what it shows. Click a figure to view it full-screen; use the arrow keys to browse within the category.</p></div>
       <IconTabs id="figs" label="Figure categories" items={tabs} collapsible />
       {open >= 0 && (
