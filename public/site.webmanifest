@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "KOA Second Opinion",
+  "short_name": "KOA",
+  "description": "Knee osteoarthritis grading from X-rays, running entirely on your device. Research prototype, not a medical device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0d1b36",
+  "background_color": "#071122",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
